@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Install TUGE and make your first small Python game.">
+    <title>Getting Started | TUGE</title>
+    <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true">T</span>
+                <span>TUGE Documentation</span>
+            </a>
+            <p class="header-note">From a blank screen to a playable game</p>
+        </div>
+    </header>
+
+    <div class="docs-layout">
+        <aside class="sidebar">
+            <p class="sidebar-title">Topics</p>
+            <nav class="topic-nav" aria-label="Documentation topics">
+                <a href="index.html">Overview</a>
+                <a href="getting-started.html" aria-current="page">Getting started</a>
+                <a href="api.html">API reference</a>
+                <a href="examples.html">Examples</a>
+                <a href="architecture.html">Architecture</a>
+            </nav>
+            <p class="sidebar-note">TUGE version 0.1.0<br>Made for learning and small games.</p>
+        </aside>
+
+        <main class="content" id="main-content" tabindex="-1">
+            <p class="eyebrow">First steps</p>
+            <h1>Getting started</h1>
+            <p class="lead">Install TUGE, run an example, then make a character
+                move in a window of your own.</p>
+
+            <h2 id="requirements">1. Check what you need</h2>
+            <ul>
+                <li>Python 3.10 or newer.</li>
+                <li>Tkinter, which is included with many Python installers,
+                    including the standard Windows installer.</li>
+                <li>Pillow, which is installed as a TUGE dependency.</li>
+            </ul>
+
+            <h2 id="install">2. Install TUGE</h2>
+            <p>Open PowerShell in the folder containing this project. Check your
+                Python version, then install the project:</p>
+            <pre tabindex="0"><code>python --version
+python -m pip install -e .</code></pre>
+            <p>The <code>-e .</code> part means “install this project from this
+                folder, and let me keep editing it.”</p>
+
+            <h2 id="run">3. Run a small example</h2>
+            <p>Still in the project folder, start the Hello example:</p>
+            <pre tabindex="0"><code>python examples/hello.py</code></pre>
+            <p>Try Collect Coins too. Use WASD or the arrow keys to move, P to
+                pause, and Escape to quit:</p>
+            <pre tabindex="0"><code>python examples/collect_coins.py</code></pre>
+
+            <h2 id="first-game">4. Make a sprite move</h2>
+            <p>Create a file named <code>my_game.py</code> in the project folder.
+                This example makes a turtle move when you hold the arrow keys:</p>
+            <pre tabindex="0"><code>import tuge
+
+win = tuge.Window(
+    800, 600,
+    title="My first game",
+    background="#152238",
+)
+player = tuge.Sprite(win, texture="turtle", width=50, height=50)
+
+def update(dt):
+    speed = 220 * dt
+    if win.key_pressed("right"):
+        player.move_by(speed, 0)
+    if win.key_pressed("left"):
+        player.move_by(-speed, 0)
+    if win.key_pressed("up"):
+        player.move_by(0, speed)
+    if win.key_pressed("down"):
+        player.move_by(0, -speed)
+
+def handle_key(e):
+    if e.key == "escape":
+        win.close()
+
+win.forever(update)
+win.on(tuge.event.KEY_DOWN, handle_key)
+win.run()</code></pre>
+            <p>Run it with:</p>
+            <pre tabindex="0"><code>python my_game.py</code></pre>
+
+            <div class="callout">
+                <p><strong>Why multiply by <code>dt</code>?</strong> A computer
+                    may draw more or fewer frames each second. Multiplying by
+                    elapsed seconds makes movement depend on time, not on how
+                    fast the computer draws.</p>
+            </div>
+
+            <h2 id="coordinates">The game screen is a graph</h2>
+            <p>The center is <code>(0, 0)</code>. Positive X goes right and
+                positive Y goes up. In an 800-by-600 window, the edges are about
+                X = -400 to 400 and Y = -300 to 300. So
+                <code>player.move_by(10, 0)</code> moves right, and
+                <code>player.move_by(0, 10)</code> moves up.</p>
+
+            <h2 id="headless">Test without opening a game window</h2>
+            <p>A headless window is useful for simple logic tests. It has no
+                display; your test advances it by calling <code>step()</code>:</p>
+            <pre tabindex="0"><code>from tuge import Window, Sprite
+
+win = Window(headless=True)
+player = Sprite(win)
+player.forever(lambda dt: player.move(100 * dt))
+win.step(0.5)
+assert player.x == 50
+win.close()</code></pre>
+
+            <footer class="page-footer">
+                Next: learn about the <a href="api.html">Window, Sprite, and Text APIs</a>.
+            </footer>
+        </main>
+    </div>
+</body>
+</html>

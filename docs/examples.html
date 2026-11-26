@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore runnable TUGE games and learn from their source code.">
+    <title>Examples | TUGE</title>
+    <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true">T</span>
+                <span>TUGE Documentation</span>
+            </a>
+            <p class="header-note">Learn by playing, then explore the code</p>
+        </div>
+    </header>
+
+    <div class="docs-layout">
+        <aside class="sidebar">
+            <p class="sidebar-title">Topics</p>
+            <nav class="topic-nav" aria-label="Documentation topics">
+                <a href="index.html">Overview</a>
+                <a href="getting-started.html">Getting started</a>
+                <a href="api.html">API reference</a>
+                <a href="examples.html" aria-current="page">Examples</a>
+                <a href="architecture.html">Architecture</a>
+            </nav>
+            <p class="sidebar-note">TUGE version 0.1.0<br>Made for learning and small games.</p>
+        </aside>
+
+        <main class="content" id="main-content" tabindex="-1">
+            <p class="eyebrow">Learn by doing</p>
+            <h1>Runnable examples</h1>
+            <p class="lead">Start a sample game, play for a minute, then open its
+                Python file and see how it works. Run commands from the project
+                folder after installing TUGE.</p>
+
+            <div class="table-wrap" role="region" aria-label="Runnable examples" tabindex="0">
+                <table>
+                    <caption>Examples included with the project</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Example</th>
+                            <th scope="col">Command</th>
+                            <th scope="col">What you can learn</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Hello</td>
+                            <td><code>python examples/hello.py</code></td>
+                            <td>Sprite movement and keyboard events</td>
+                        </tr>
+                        <tr>
+                            <td>Collect Coins</td>
+                            <td><code>python examples/collect_coins.py</code></td>
+                            <td>Held-key input, collision, score, and pause</td>
+                        </tr>
+                        <tr>
+                            <td>Animation Effects</td>
+                            <td><code>python examples/animation_effects.py</code></td>
+                            <td>Image frames, mouse clicks, and visual effects</td>
+                        </tr>
+                        <tr>
+                            <td>Timers and Events</td>
+                            <td><code>python examples/timers_and_events.py</code></td>
+                            <td>One-time timers, repeating timers, and callbacks</td>
+                        </tr>
+                        <tr>
+                            <td>Tic-Tac-Toe</td>
+                            <td><code>python examples/tic_tac_toe.py</code></td>
+                            <td>Mouse-driven turns, text, and game state</td>
+                        </tr>
+                        <tr>
+                            <td>Snake</td>
+                            <td><code>python examples/snake.py</code></td>
+                            <td>Grid movement, growing, and collision rules</td>
+                        </tr>
+                        <tr>
+                            <td>Flappy Bird</td>
+                            <td><code>python examples/flappy_bird.py</code></td>
+                            <td>Gravity, scrolling obstacles, and restarting</td>
+                        </tr>
+                        <tr>
+                            <td>Avoid to Touch</td>
+                            <td><code>python examples/avoid-to-touch/game.py</code></td>
+                            <td>Resizable layout, shooting, power-ups, lives, and effects</td>
+                        </tr>
+                        <tr>
+                            <td>Space Shooters</td>
+                            <td><code>python examples/space-shooters/spaceshooters.py</code></td>
+                            <td>Keyboard movement, projectiles, and a restart button</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>How to learn from an example</h2>
+            <ol>
+                <li>Run the game so you know what it does.</li>
+                <li>Open its <code>.py</code> file in a code editor.</li>
+                <li>Find the place where it creates a <code>Window</code> and
+                    its <code>Sprite</code> objects.</li>
+                <li>Look for the update function and event callbacks. Those
+                    decide how the game changes over time and reacts to you.</li>
+                <li>Change one small thing, such as a color or speed, and run it
+                    again to see what happened.</li>
+            </ol>
+
+            <h2>Example assets</h2>
+            <p>Some examples have images and sounds in nearby asset folders.
+                Their code builds file paths from the script's location so the
+                assets can still be found when you launch the script from the
+                project folder.</p>
+
+            <footer class="page-footer">
+                Want to make your own version? Start with the
+                <a href="getting-started.html">first-game guide</a>.
+            </footer>
+        </main>
+    </div>
+</body>
+</html>

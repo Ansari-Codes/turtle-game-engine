@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="core" cx=".35" cy=".28" r=".8">
+      <stop stop-color="#ffd1a3"/>
+      <stop offset=".42" stop-color="#ff6157"/>
+      <stop offset="1" stop-color="#a61138"/>
+    </radialGradient>
+    <filter id="glow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <path d="m25 21 22 12 17-22 12 24 30-7-11 27 25 9-25 16 11 28-30-8-13 25-16-22-23 18 2-31-28-9 24-17-16-24 30 5Z"
+        fill="#c52243" stroke="#ffb5a2" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="64" cy="64" r="36" fill="url(#core)" stroke="#ffe0cc" stroke-width="4"/>
+  <path d="m43 52 15 4 6-5 7 5 15-4-7 19-15 9-15-9Z" fill="#42152f"/>
+  <path d="m47 75 17-8 17 8-5 12H52Z" fill="#701a39"/>
+  <circle cx="56" cy="58" r="3" fill="#fff9db" filter="url(#glow)"/>
+  <circle cx="72" cy="58" r="3" fill="#fff9db" filter="url(#glow)"/>
+  <path d="m32 47 10 5m44-5-10 5M33 81l11-4m51 4-11-4"
+        stroke="#ffd0bd" stroke-width="3" stroke-linecap="round"/>
+</svg>

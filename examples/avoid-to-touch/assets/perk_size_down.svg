@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="crystal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffe2f2"/><stop offset="1" stop-color="#ff4f9b"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 7 111 34v60l-47 27L17 94V34Z" fill="#491431" stroke="#ff69ad" stroke-width="6" stroke-linejoin="round"/>
+  <path d="m64 31 27 33-27 34-27-34Z" fill="url(#crystal)" stroke="#fff0fa" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M64 49v32m0 0L51 68m13 13 13-13" fill="none" stroke="#8d2455" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M29 43v14m-7-7h14m63 35v14m-7-7h14" stroke="#ffc2df" stroke-width="3" stroke-linecap="round"/>
+</svg>

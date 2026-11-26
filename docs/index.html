@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Learn TUGE, a small Python toolkit for building beginner-friendly 2D games.">
+    <title>TUGE Documentation</title>
+    <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true">T</span>
+                <span>TUGE Documentation</span>
+            </a>
+            <p class="header-note">A friendly guide to making small Python games</p>
+        </div>
+    </header>
+
+    <div class="docs-layout">
+        <aside class="sidebar">
+            <p class="sidebar-title">Topics</p>
+            <nav class="topic-nav" aria-label="Documentation topics">
+                <a href="index.html" aria-current="page">Overview</a>
+                <a href="getting-started.html">Getting started</a>
+                <a href="api.html">API reference</a>
+                <a href="examples.html">Examples</a>
+                <a href="architecture.html">Architecture</a>
+            </nav>
+            <p class="sidebar-note">TUGE version 0.1.0<br>Made for learning and small games.</p>
+        </aside>
+
+        <main class="content" id="main-content" tabindex="-1">
+            <p class="eyebrow">Turtle Game Engine</p>
+            <h1>Small games. Clear code.</h1>
+            <p class="lead">
+                TUGE is a small Python toolkit that helps you build 2D games with
+                characters, buttons, scores, movement, and simple collisions.
+                You write the game rules; TUGE helps draw and update the game.
+            </p>
+
+            <div class="callout">
+                <p><strong>New here?</strong> Start with
+                    <a href="getting-started.html">Getting started</a>, then try the
+                    complete beginner game there. You can also run a ready-made
+                    <a href="examples.html">example</a> first.
+                </p>
+            </div>
+
+            <h2>How to think about a game</h2>
+            <p>Imagine a stage with actors. In TUGE, the window is the stage,
+                sprites are the actors, and your Python functions decide what
+                happens when a player presses a key or two characters touch.</p>
+            <div class="card-grid">
+                <section class="card">
+                    <h3>Window</h3>
+                    <p>The game screen. It owns the sprites, input, timers, and
+                        frame loop.</p>
+                </section>
+                <section class="card">
+                    <h3>Sprite</h3>
+                    <p>A picture or shape you can move, resize, rotate, animate,
+                        and check for collisions.</p>
+                </section>
+                <section class="card">
+                    <h3>Text</h3>
+                    <p>A sprite made for words, such as a score, title, or
+                        instruction.</p>
+                </section>
+            </div>
+
+            <h2>Pick a topic</h2>
+            <div class="card-grid">
+                <section class="card">
+                    <h3><a href="getting-started.html">Getting started</a></h3>
+                    <p>Install TUGE and learn the pieces in a small first game.</p>
+                </section>
+                <section class="card">
+                    <h3><a href="api.html">API reference</a></h3>
+                    <p>Look up windows, sprites, events, timers, and effects.</p>
+                </section>
+                <section class="card">
+                    <h3><a href="examples.html">Examples</a></h3>
+                    <p>Run complete sample projects and see what each one teaches.</p>
+                </section>
+                <section class="card">
+                    <h3><a href="architecture.html">Architecture</a></h3>
+                    <p>See how TUGE updates a frame, draws sprites, and routes input.</p>
+                </section>
+            </div>
+
+            <h2>A tiny preview</h2>
+            <p>This creates a window and a turtle sprite. The complete version,
+                with movement and controls, is in the getting-started guide.</p>
+            <pre tabindex="0"><code>import tuge
+
+win = tuge.Window(800, 600, title="My first game")
+player = tuge.Sprite(win, texture="turtle")
+win.run()</code></pre>
+
+            <footer class="page-footer">
+                TUGE is a learning-focused prototype built with Python Turtle,
+                Tkinter, and Pillow.
+            </footer>
+        </main>
+    </div>
+</body>
+</html>

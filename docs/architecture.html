@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Understand how TUGE updates frames, owns sprites, and handles input.">
+    <title>Architecture | TUGE</title>
+    <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true">T</span>
+                <span>TUGE Documentation</span>
+            </a>
+            <p class="header-note">A simple map of how the engine works</p>
+        </div>
+    </header>
+
+    <div class="docs-layout">
+        <aside class="sidebar">
+            <p class="sidebar-title">Topics</p>
+            <nav class="topic-nav" aria-label="Documentation topics">
+                <a href="index.html">Overview</a>
+                <a href="getting-started.html">Getting started</a>
+                <a href="api.html">API reference</a>
+                <a href="examples.html">Examples</a>
+                <a href="architecture.html" aria-current="page">Architecture</a>
+            </nav>
+            <p class="sidebar-note">TUGE version 0.1.0<br>Made for learning and small games.</p>
+        </aside>
+
+        <main class="content" id="main-content" tabindex="-1">
+            <p class="eyebrow">Behind the scenes</p>
+            <h1>How TUGE works</h1>
+            <p class="lead">You write small pieces of game logic. TUGE calls
+                them at the right time, keeps track of game objects, and asks
+                Turtle and Tkinter to draw the result.</p>
+
+            <h2 id="frame">What happens in one frame?</h2>
+            <p>A frame is one update-and-draw cycle. At the target frame rate of
+                60 FPS, the game tries to do this about 60 times each second:</p>
+            <ol>
+                <li>Measure how much time passed since the previous frame.</li>
+                <li>Run due timers, such as a repeating enemy spawner.</li>
+                <li>Send an <code>UPDATE</code> event and call per-frame sprite
+                    and window callbacks.</li>
+                <li>Draw visible sprites in layer order. A larger <code>z</code>
+                    value appears in front.</li>
+            </ol>
+            <p>The elapsed time is often written as <code>dt</code>. If a player
+                should move 100 pixels each second, move it by
+                <code>100 * dt</code> each frame. This makes movement depend on
+                real time instead of the computer's frame count.</p>
+
+            <h2 id="ownership">Who owns the sprites?</h2>
+            <p>A <code>Window</code> owns the sprites created for it. It also
+                owns their shared scheduler and the input state. This makes
+                cleanup predictable:</p>
+            <ul>
+                <li><code>win.remove(sprite)</code> removes and disposes that
+                    sprite, including its timers and event listeners.</li>
+                <li><code>win.clear()</code> removes every sprite in that
+                    window.</li>
+                <li><code>win.close()</code> closes the window and releases its
+                    sprites, timers, and Tk resources.</li>
+            </ul>
+            <div class="callout">
+                <p><strong>In short:</strong> create each sprite with the
+                    window it belongs to, then let that window manage its
+                    lifetime.</p>
+            </div>
+
+            <h2 id="input">How input reaches your code</h2>
+            <p>Tkinter receives keyboard and mouse actions from the operating
+                system. TUGE turns them into game events. Keyboard state belongs
+                to the window, so you can ask whether a key is currently held:</p>
+            <pre tabindex="0"><code>if win.key_pressed("left"):
+    player.move_by(-200 * dt, 0)</code></pre>
+            <p>For mouse input, TUGE converts the mouse position into the same
+                centered game coordinates used by sprites. Clicks on sprites go
+                to the topmost visible sprite under the pointer.</p>
+
+            <h2 id="headless">The headless mode</h2>
+            <p>A headless window skips creating a visible Tk window. Tests can
+                advance it directly with <code>win.step(dt)</code>. The
+                scheduler and game-update code still run, but drawing is
+                skipped. This is useful for checking game rules without asking
+                a person to press keys or click.</p>
+            <pre tabindex="0"><code>win = Window(headless=True)
+player = Sprite(win)
+player.forever(lambda dt: player.move(100 * dt))
+win.step(0.5)
+assert player.x == 50</code></pre>
+
+            <h2 id="rendering">Drawing and performance</h2>
+            <p>For a normal window, TUGE uses Turtle objects on a Tkinter
+                canvas. Pillow loads image files and prepares scaled or rotated
+                sprite images. TUGE caches source images so the same file does
+                not need to be reopened for every sprite.</p>
+            <p>This design keeps small projects approachable, but it is not
+                meant for thousands of moving objects or advanced effects. For
+                larger games, a more specialized library may provide more
+                speed and drawing control.</p>
+
+            <footer class="page-footer">
+                For implementation details, read the
+                <a href="architecture.md">full architecture notes</a> or browse
+                the <a href="api.html">API reference</a>.
+            </footer>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bolt" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#70eaff"/>
+    </linearGradient>
+    <filter id="glow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <path d="M64 7 111 34v60l-47 27L17 94V34Z" fill="#082f4a" stroke="#12c9ff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="m70 24-34 47h24l-5 34 39-53H68Z" fill="url(#bolt)" stroke="#fff" stroke-width="4" stroke-linejoin="round" filter="url(#glow)"/>
+  <path d="m27 43-8 7m90-7 8 7M26 81l-8 3m92-3 8 3" stroke="#66e5ff" stroke-width="4" stroke-linecap="round"/>
+</svg>
